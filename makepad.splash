@@ -1,0 +1,41 @@
+use mod.hub
+
+hub.set_run_items([
+    {
+        name: "picoxide"
+        in_studio: true
+        on_run: |build_id| {
+            let name = self.name
+            hub.run(
+                {
+                    "STUDIO_HOST": hub.studio_local_host()
+                    "STUDIO_BUILD": build_id.to_string()
+                    "STUDIO_CRATE": name
+                },
+                "cargo",
+                ["run", "-p", name, "--release", "--message-format=json", "--", "--message-format=json", "--stdin-loop"],
+            )
+        }
+    },
+    {
+        name: "Check"
+        in_studio: false
+        on_run: |build_id| {
+            hub.run(nil, "cargo", ["check", "-p", "picoxide"])
+        }
+    },
+    {
+        name: "Test"
+        in_studio: false
+        on_run: |build_id| {
+            hub.run(nil, "cargo", ["test", "-p", "picoxide"])
+        }
+    },
+    {
+        name: "Clippy"
+        in_studio: false
+        on_run: |build_id| {
+            hub.run(nil, "cargo", ["clippy", "-p", "picoxide"])
+        }
+    },
+])

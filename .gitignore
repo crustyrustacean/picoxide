@@ -1,0 +1,13 @@
+# picoxide version control exclusions
+
+# Rho Harness Configuration
+.Rho
+logs
+
+# Makepad Configuration
+.makepad
+
+# Environment Variables
+.env
+
+/target
